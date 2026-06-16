@@ -1,0 +1,6 @@
+{
+  "name": "Visual Effects Presenter",
+  "description": "A refined, formal interactive interface featuring simulated atmospheric animations of snowflakes and balloons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F7F3F0;
+  color: #2D2D2A;
+  overflow-x: hidden;
+}
+
+/* Snowflake falling animation with built-in lateral sway */
+@keyframes snowflake-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--max-opacity, 0.85);
+  }
+  85% {
+    opacity: var(--max-opacity, 0.85);
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--sway-amount, 30px)) rotate(var(--rot-amount, 360deg));
+    opacity: 0;
+  }
+}
+
+/* Balloon rising animation with gentle wobble */
+@keyframes balloon-rise {
+  0% {
+    transform: translateY(105vh) translateX(0) rotate(var(--tilt-start, -5deg));
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-15vh) translateX(var(--drift-amount, 50px)) rotate(var(--tilt-end, 5deg));
+    opacity: 0;
+  }
+}
+
+/* Micro-sway animations for additional organic flow */
+@keyframes organic-wobble {
+  0%, 100% {
+    margin-left: 0px;
+  }
+  50% {
+    margin-left: var(--wobble-offset, 15px);
+  }
+}
+
+.animate-snowflake {
+  animation: snowflake-fall var(--fall-duration, 4s) linear forwards;
+}
+
+.animate-balloon {
+  animation: balloon-rise var(--rise-duration, 4.5s) cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.organic-sway {
+  animation: organic-wobble var(--wobble-duration, 3s) ease-in-out infinite;
+}
